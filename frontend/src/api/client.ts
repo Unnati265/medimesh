@@ -44,8 +44,8 @@ export function getStoredUserRaw(): string | null {
 }
 
 export async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
-
   const token = getStoredToken();
+  const baseUrl = import.meta.env.VITE_API_BASE || "";
   const headers = new Headers(options.headers || {});
   if (token) {
     headers.set("Authorization", `Bearer ${token}`);
@@ -54,7 +54,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
     headers.set("Content-Type", "application/json");
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(`${baseUrl}${path}`, { ...options, headers });
   const text = await res.text();
   let parsed: any = null;
   if (text) {
