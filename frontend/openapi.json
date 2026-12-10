@@ -1,0 +1,6807 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MediMesh Supply Intelligence API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/reseed": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Reseed Demo Data",
+        "operationId": "reseed_demo_data_api_admin_reseed_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audit": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Audit Logs",
+        "operationId": "get_audit_logs_api_admin_audit_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLogOut"
+                  },
+                  "title": "Response Get Audit Logs Api Admin Audit Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Get Me",
+        "operationId": "get_me_api_auth_me_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/facilities": {
+      "get": {
+        "tags": [
+          "reference"
+        ],
+        "summary": "List Facilities",
+        "operationId": "list_facilities_api_facilities_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FacilityOut"
+                  },
+                  "title": "Response List Facilities Api Facilities Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medicines": {
+      "get": {
+        "tags": [
+          "reference"
+        ],
+        "summary": "List Medicines",
+        "operationId": "list_medicines_api_medicines_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MedicineOut"
+                  },
+                  "title": "Response List Medicines Api Medicines Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/suppliers": {
+      "get": {
+        "tags": [
+          "reference"
+        ],
+        "summary": "List Suppliers",
+        "operationId": "list_suppliers_api_suppliers_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SupplierOut"
+                  },
+                  "title": "Response List Suppliers Api Suppliers Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vehicles": {
+      "get": {
+        "tags": [
+          "reference"
+        ],
+        "summary": "List Vehicles",
+        "operationId": "list_vehicles_api_vehicles_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VehicleOut"
+                  },
+                  "title": "Response List Vehicles Api Vehicles Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meta": {
+      "get": {
+        "tags": [
+          "reference"
+        ],
+        "summary": "Get Meta",
+        "operationId": "get_meta_api_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory": {
+      "get": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "List Inventory",
+        "operationId": "list_inventory_api_inventory_get",
+        "parameters": [
+          {
+            "name": "facility_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Facility Id"
+            }
+          },
+          {
+            "name": "medicine_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Medicine Id"
+            }
+          },
+          {
+            "name": "risk",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(CRITICAL|HIGH|MEDIUM|LOW)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Risk"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(low|expiring|surplus|ok)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(risk_score|cover_days|usable_stock|nearest_expiry|facility|medicine)$",
+              "default": "risk_score",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_dir",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(asc|desc)$",
+              "default": "desc",
+              "title": "Sort Dir"
+            }
+          },
+          {
+            "name": "include_batches",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Batches"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventoryListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/{facility_id}/{medicine_id}": {
+      "get": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "Get Inventory Detail",
+        "operationId": "get_inventory_detail_api_inventory__facility_id___medicine_id__get",
+        "parameters": [
+          {
+            "name": "facility_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Facility Id"
+            }
+          },
+          {
+            "name": "medicine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Medicine Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/receive": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "Receive Batch",
+        "operationId": "receive_batch_api_inventory_receive_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchReceiveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/adjust": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "Adjust Batch",
+        "operationId": "adjust_batch_api_inventory_adjust_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchAdjustRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/writeoff-expired": {
+      "post": {
+        "tags": [
+          "inventory"
+        ],
+        "summary": "Writeoff Expired",
+        "operationId": "writeoff_expired_api_inventory_writeoff_expired_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WriteOffExpiredRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/consumption": {
+      "post": {
+        "tags": [
+          "consumption"
+        ],
+        "summary": "Upsert Consumption",
+        "operationId": "upsert_consumption_api_consumption_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumptionUpsertRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/summary": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Intel Summary",
+        "operationId": "get_intel_summary_api_intel_summary_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/risks": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Risks",
+        "operationId": "get_risks_api_intel_risks_get",
+        "parameters": [
+          {
+            "name": "risk_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(CRITICAL|HIGH|MEDIUM|LOW)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Risk Class"
+            }
+          },
+          {
+            "name": "facility_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Facility Id"
+            }
+          },
+          {
+            "name": "medicine_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Medicine Id"
+            }
+          },
+          {
+            "name": "ved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(V|E|D)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ved"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(risk_score|p50_stockout_days|stockout_prob)$",
+              "default": "risk_score",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RisksResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/risks/{facility_id}/{medicine_id}": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Risk Detail",
+        "operationId": "get_risk_detail_api_intel_risks__facility_id___medicine_id__get",
+        "parameters": [
+          {
+            "name": "facility_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Facility Id"
+            }
+          },
+          {
+            "name": "medicine_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Medicine Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/heatmap": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Heatmap",
+        "operationId": "get_heatmap_api_intel_heatmap_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeatmapResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/expiry": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Expiry Intel",
+        "operationId": "get_expiry_intel_api_intel_expiry_get",
+        "parameters": [
+          {
+            "name": "facility_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Facility Id"
+            }
+          },
+          {
+            "name": "expiry_class",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(EXPIRED|RED|AMBER|WATCH|GREEN)$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Expiry Class"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpiryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/surplus": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Surplus",
+        "operationId": "get_surplus_api_intel_surplus_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurplusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/redistribution": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Redistribution",
+        "operationId": "get_redistribution_api_intel_redistribution_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedistributionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/procurement": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Procurement",
+        "operationId": "get_procurement_api_intel_procurement_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcurementResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/network": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Network",
+        "operationId": "get_network_api_intel_network_get",
+        "parameters": [
+          {
+            "name": "medicine_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Medicine Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NetworkResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/intel/model-quality": {
+      "get": {
+        "tags": [
+          "intelligence"
+        ],
+        "summary": "Get Model Quality",
+        "operationId": "get_model_quality_api_intel_model_quality_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelQualityResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transfers": {
+      "get": {
+        "tags": [
+          "transfers"
+        ],
+        "summary": "List Transfers",
+        "operationId": "list_transfers_api_transfers_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TransferOrderOut"
+                  },
+                  "title": "Response List Transfers Api Transfers Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "transfers"
+        ],
+        "summary": "Create Transfer",
+        "operationId": "create_transfer_api_transfers_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransferCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transfers/{transfer_id}": {
+      "get": {
+        "tags": [
+          "transfers"
+        ],
+        "summary": "Get Transfer",
+        "operationId": "get_transfer_api_transfers__transfer_id__get",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Transfer Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferOrderOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transfers/{transfer_id}/approve": {
+      "post": {
+        "tags": [
+          "transfers"
+        ],
+        "summary": "Approve Transfer Endpoint",
+        "operationId": "approve_transfer_endpoint_api_transfers__transfer_id__approve_post",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Transfer Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transfers/{transfer_id}/reject": {
+      "post": {
+        "tags": [
+          "transfers"
+        ],
+        "summary": "Reject Transfer Endpoint",
+        "operationId": "reject_transfer_endpoint_api_transfers__transfer_id__reject_post",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Transfer Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transfers/{transfer_id}/dispatch": {
+      "post": {
+        "tags": [
+          "transfers"
+        ],
+        "summary": "Dispatch Transfer Endpoint",
+        "operationId": "dispatch_transfer_endpoint_api_transfers__transfer_id__dispatch_post",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Transfer Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transfers/{transfer_id}/receive": {
+      "post": {
+        "tags": [
+          "transfers"
+        ],
+        "summary": "Receive Transfer Endpoint",
+        "operationId": "receive_transfer_endpoint_api_transfers__transfer_id__receive_post",
+        "parameters": [
+          {
+            "name": "transfer_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Transfer Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/purchase-orders": {
+      "get": {
+        "tags": [
+          "purchase_orders"
+        ],
+        "summary": "List Pos",
+        "operationId": "list_pos_api_purchase_orders_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PurchaseOrderOut"
+                  },
+                  "title": "Response List Pos Api Purchase Orders Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "purchase_orders"
+        ],
+        "summary": "Create Po",
+        "operationId": "create_po_api_purchase_orders_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/POCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/POActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/purchase-orders/{po_id}/approve": {
+      "post": {
+        "tags": [
+          "purchase_orders"
+        ],
+        "summary": "Approve Po Endpoint",
+        "operationId": "approve_po_endpoint_api_purchase_orders__po_id__approve_post",
+        "parameters": [
+          {
+            "name": "po_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Po Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/POActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/purchase-orders/{po_id}/receive": {
+      "post": {
+        "tags": [
+          "purchase_orders"
+        ],
+        "summary": "Receive Po Endpoint",
+        "operationId": "receive_po_endpoint_api_purchase_orders__po_id__receive_post",
+        "parameters": [
+          {
+            "name": "po_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Po Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/POActionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/simulate": {
+      "post": {
+        "tags": [
+          "simulation"
+        ],
+        "summary": "Simulate Scenario",
+        "operationId": "simulate_scenario_api_simulate_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/status": {
+      "get": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Get Ai Status",
+        "operationId": "get_ai_status_api_ai_status_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AIStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/explain": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Explain Entity",
+        "operationId": "explain_entity_api_ai_explain_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIExplainRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AIResponseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/chat": {
+      "post": {
+        "tags": [
+          "ai"
+        ],
+        "summary": "Ai Chat",
+        "operationId": "ai_chat_api_ai_chat_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIChatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AIResponseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/import/consumption": {
+      "post": {
+        "tags": [
+          "importer"
+        ],
+        "summary": "Upload Consumption Csv",
+        "operationId": "upload_consumption_csv_api_import_consumption_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_consumption_csv_api_import_consumption_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResultOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/import/inventory": {
+      "post": {
+        "tags": [
+          "importer"
+        ],
+        "summary": "Upload Inventory Csv",
+        "operationId": "upload_inventory_csv_api_import_inventory_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_inventory_csv_api_import_inventory_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResultOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AIChatRequest": {
+        "properties": {
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessageIn"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Messages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "title": "AIChatRequest"
+      },
+      "AIExplainRequest": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^(alert|proposal|expiry|procurement|scenario)$",
+            "title": "Type"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScenarioRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "AIExplainRequest"
+      },
+      "AIResponseOut": {
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "why": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Why"
+          },
+          "affected_facilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Affected Facilities"
+          },
+          "recommended_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recommended Actions"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caveats"
+          },
+          "cited_fact_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cited Fact Ids"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "validation_passed": {
+            "type": "boolean",
+            "title": "Validation Passed"
+          },
+          "fact_pack": {
+            "items": {
+              "$ref": "#/components/schemas/FactItemOut"
+            },
+            "type": "array",
+            "title": "Fact Pack"
+          }
+        },
+        "type": "object",
+        "required": [
+          "summary",
+          "why",
+          "affected_facilities",
+          "recommended_actions",
+          "caveats",
+          "cited_fact_ids",
+          "mode",
+          "validation_passed",
+          "fact_pack"
+        ],
+        "title": "AIResponseOut"
+      },
+      "AIStatusOut": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "llm_configured": {
+            "type": "boolean",
+            "title": "Llm Configured"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "model",
+          "llm_configured"
+        ],
+        "title": "AIStatusOut"
+      },
+      "ActionFeedItem": {
+        "properties": {
+          "action_type": {
+            "type": "string",
+            "title": "Action Type"
+          },
+          "priority": {
+            "type": "string",
+            "title": "Priority"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle"
+          },
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "ref_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref Key"
+          },
+          "link": {
+            "type": "string",
+            "title": "Link"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_type",
+          "priority",
+          "title",
+          "subtitle",
+          "facility_id",
+          "medicine_id",
+          "link"
+        ],
+        "title": "ActionFeedItem"
+      },
+      "AuditLogOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "entity_type": {
+            "type": "string",
+            "title": "Entity Type"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detail"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "action",
+          "entity_type",
+          "detail",
+          "created_at"
+        ],
+        "title": "AuditLogOut"
+      },
+      "BacktestSeriesOut": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "mean_demand": {
+            "type": "number",
+            "title": "Mean Demand"
+          },
+          "confidence": {
+            "type": "string",
+            "title": "Confidence"
+          },
+          "model_wape": {
+            "type": "number",
+            "title": "Model Wape"
+          },
+          "naive_wape": {
+            "type": "number",
+            "title": "Naive Wape"
+          },
+          "beats_naive": {
+            "type": "boolean",
+            "title": "Beats Naive"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "mean_demand",
+          "confidence",
+          "model_wape",
+          "naive_wape",
+          "beats_naive"
+        ],
+        "title": "BacktestSeriesOut"
+      },
+      "BatchAdjustRequest": {
+        "properties": {
+          "batch_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Batch Id"
+          },
+          "qty_delta": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": -100000.0,
+            "title": "Qty Delta"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batch_id",
+          "qty_delta",
+          "reason"
+        ],
+        "title": "BatchAdjustRequest"
+      },
+      "BatchOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "batch_no": {
+            "type": "string",
+            "title": "Batch No"
+          },
+          "manufacture_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Manufacture Date"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          },
+          "qty_received": {
+            "type": "integer",
+            "title": "Qty Received"
+          },
+          "qty_on_hand": {
+            "type": "integer",
+            "title": "Qty On Hand"
+          },
+          "unit_cost": {
+            "type": "number",
+            "title": "Unit Cost"
+          },
+          "received_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Received Date"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "days_to_expiry": {
+            "type": "integer",
+            "title": "Days To Expiry"
+          },
+          "expiry_class": {
+            "type": "string",
+            "title": "Expiry Class"
+          },
+          "wastage_qty_p50": {
+            "type": "number",
+            "title": "Wastage Qty P50"
+          },
+          "wastage_value_p50": {
+            "type": "number",
+            "title": "Wastage Value P50"
+          },
+          "recommended_action": {
+            "type": "string",
+            "title": "Recommended Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "facility_id",
+          "medicine_id",
+          "batch_no",
+          "manufacture_date",
+          "expiry_date",
+          "qty_received",
+          "qty_on_hand",
+          "unit_cost",
+          "received_date",
+          "status",
+          "days_to_expiry",
+          "expiry_class",
+          "wastage_qty_p50",
+          "wastage_value_p50",
+          "recommended_action"
+        ],
+        "title": "BatchOut"
+      },
+      "BatchReceiveRequest": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Facility Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Medicine Id"
+          },
+          "batch_no": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 2,
+            "title": "Batch No"
+          },
+          "manufacture_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Manufacture Date"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          },
+          "qty": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Qty"
+          },
+          "unit_cost": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit Cost"
+          },
+          "received_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received Date"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "medicine_id",
+          "batch_no",
+          "manufacture_date",
+          "expiry_date",
+          "qty"
+        ],
+        "title": "BatchReceiveRequest"
+      },
+      "Body_upload_consumption_csv_api_import_consumption_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_consumption_csv_api_import_consumption_post"
+      },
+      "Body_upload_inventory_csv_api_import_inventory_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_inventory_csv_api_import_inventory_post"
+      },
+      "CandidateRejectionOut": {
+        "properties": {
+          "donor_facility_id": {
+            "type": "integer",
+            "title": "Donor Facility Id"
+          },
+          "donor_code": {
+            "type": "string",
+            "title": "Donor Code"
+          },
+          "donor_name": {
+            "type": "string",
+            "title": "Donor Name"
+          },
+          "first_failing_constraint": {
+            "type": "string",
+            "title": "First Failing Constraint"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/ConstraintCheckOut"
+            },
+            "type": "array",
+            "title": "Constraints"
+          }
+        },
+        "type": "object",
+        "required": [
+          "donor_facility_id",
+          "donor_code",
+          "donor_name",
+          "first_failing_constraint",
+          "reason",
+          "constraints"
+        ],
+        "title": "CandidateRejectionOut"
+      },
+      "ChangedItemOut": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "baseline_risk": {
+            "type": "string",
+            "title": "Baseline Risk"
+          },
+          "scenario_risk": {
+            "type": "string",
+            "title": "Scenario Risk"
+          },
+          "baseline_p50_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline P50 Days"
+          },
+          "scenario_p50_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario P50 Days"
+          },
+          "baseline_prob": {
+            "type": "number",
+            "title": "Baseline Prob"
+          },
+          "scenario_prob": {
+            "type": "number",
+            "title": "Scenario Prob"
+          },
+          "baseline_wastage_value": {
+            "type": "number",
+            "title": "Baseline Wastage Value"
+          },
+          "scenario_wastage_value": {
+            "type": "number",
+            "title": "Scenario Wastage Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "baseline_risk",
+          "scenario_risk",
+          "baseline_prob",
+          "scenario_prob",
+          "baseline_wastage_value",
+          "scenario_wastage_value"
+        ],
+        "title": "ChangedItemOut"
+      },
+      "ChatMessageIn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^(user|assistant)$",
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatMessageIn"
+      },
+      "ConsolidatedSupplierOut": {
+        "properties": {
+          "supplier_id": {
+            "type": "integer",
+            "title": "Supplier Id"
+          },
+          "supplier_name": {
+            "type": "string",
+            "title": "Supplier Name"
+          },
+          "line_count": {
+            "type": "integer",
+            "title": "Line Count"
+          },
+          "total_units": {
+            "type": "integer",
+            "title": "Total Units"
+          },
+          "total_cost": {
+            "type": "number",
+            "title": "Total Cost"
+          },
+          "total_cost_avoided": {
+            "type": "number",
+            "title": "Total Cost Avoided"
+          },
+          "emergency_lines": {
+            "type": "integer",
+            "title": "Emergency Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supplier_id",
+          "supplier_name",
+          "line_count",
+          "total_units",
+          "total_cost",
+          "total_cost_avoided",
+          "emergency_lines"
+        ],
+        "title": "ConsolidatedSupplierOut"
+      },
+      "ConstraintCheckOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "measured": {
+            "type": "string",
+            "title": "Measured"
+          },
+          "threshold": {
+            "type": "string",
+            "title": "Threshold"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "passed",
+          "measured",
+          "threshold",
+          "detail"
+        ],
+        "title": "ConstraintCheckOut"
+      },
+      "ConsumptionMultiplierIn": {
+        "properties": {
+          "facility_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facility Id"
+          },
+          "medicine_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medicine Id"
+          },
+          "multiplier": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Multiplier"
+          },
+          "start_day": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Start Day",
+            "default": 1
+          },
+          "duration_days": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Duration Days",
+            "default": 60
+          }
+        },
+        "type": "object",
+        "required": [
+          "multiplier"
+        ],
+        "title": "ConsumptionMultiplierIn"
+      },
+      "ConsumptionUpsertRequest": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Facility Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Medicine Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "qty_dispensed": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Qty Dispensed"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "medicine_id",
+          "date",
+          "qty_dispensed"
+        ],
+        "title": "ConsumptionUpsertRequest"
+      },
+      "DailySeriesPointOut": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "qty": {
+            "type": "number",
+            "title": "Qty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "qty"
+        ],
+        "title": "DailySeriesPointOut"
+      },
+      "ExpiryBatchRowOut": {
+        "properties": {
+          "batch_id": {
+            "type": "integer",
+            "title": "Batch Id"
+          },
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "unit_label": {
+            "type": "string",
+            "title": "Unit Label"
+          },
+          "batch_no": {
+            "type": "string",
+            "title": "Batch No"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          },
+          "days_to_expiry": {
+            "type": "integer",
+            "title": "Days To Expiry"
+          },
+          "qty_on_hand": {
+            "type": "integer",
+            "title": "Qty On Hand"
+          },
+          "unit_cost": {
+            "type": "number",
+            "title": "Unit Cost"
+          },
+          "consumable_before_expiry": {
+            "type": "number",
+            "title": "Consumable Before Expiry"
+          },
+          "wastage_qty_p50": {
+            "type": "number",
+            "title": "Wastage Qty P50"
+          },
+          "wastage_value_p50": {
+            "type": "number",
+            "title": "Wastage Value P50"
+          },
+          "wastage_qty_p10": {
+            "type": "number",
+            "title": "Wastage Qty P10"
+          },
+          "wastage_value_p10": {
+            "type": "number",
+            "title": "Wastage Value P10"
+          },
+          "expiry_class": {
+            "type": "string",
+            "title": "Expiry Class"
+          },
+          "recommended_action": {
+            "type": "string",
+            "title": "Recommended Action"
+          },
+          "action_detail": {
+            "type": "string",
+            "title": "Action Detail"
+          },
+          "linked_proposal_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked Proposal Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batch_id",
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "unit_label",
+          "batch_no",
+          "expiry_date",
+          "days_to_expiry",
+          "qty_on_hand",
+          "unit_cost",
+          "consumable_before_expiry",
+          "wastage_qty_p50",
+          "wastage_value_p50",
+          "wastage_qty_p10",
+          "wastage_value_p10",
+          "expiry_class",
+          "recommended_action",
+          "action_detail"
+        ],
+        "title": "ExpiryBatchRowOut"
+      },
+      "ExpiryBucketSummary": {
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "title": "Bucket"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "batch_count": {
+            "type": "integer",
+            "title": "Batch Count"
+          },
+          "total_units": {
+            "type": "integer",
+            "title": "Total Units"
+          },
+          "wastage_units_p50": {
+            "type": "number",
+            "title": "Wastage Units P50"
+          },
+          "wastage_value_p50": {
+            "type": "number",
+            "title": "Wastage Value P50"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bucket",
+          "label",
+          "batch_count",
+          "total_units",
+          "wastage_units_p50",
+          "wastage_value_p50"
+        ],
+        "title": "ExpiryBucketSummary"
+      },
+      "ExpiryResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "total_wastage_value_before": {
+            "type": "number",
+            "title": "Total Wastage Value Before"
+          },
+          "total_wastage_value_after": {
+            "type": "number",
+            "title": "Total Wastage Value After"
+          },
+          "expired_quarantine_value": {
+            "type": "number",
+            "title": "Expired Quarantine Value"
+          },
+          "buckets": {
+            "items": {
+              "$ref": "#/components/schemas/ExpiryBucketSummary"
+            },
+            "type": "array",
+            "title": "Buckets"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ExpiryBatchRowOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "total_wastage_value_before",
+          "total_wastage_value_after",
+          "expired_quarantine_value",
+          "buckets",
+          "items"
+        ],
+        "title": "ExpiryResponse"
+      },
+      "FacilityOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "tier": {
+            "type": "string",
+            "title": "Tier"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "storage_capacity_units": {
+            "type": "integer",
+            "title": "Storage Capacity Units"
+          },
+          "cold_chain_capable": {
+            "type": "boolean",
+            "title": "Cold Chain Capable"
+          },
+          "operating_days_per_week": {
+            "type": "integer",
+            "title": "Operating Days Per Week"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "tier",
+          "district",
+          "latitude",
+          "longitude",
+          "storage_capacity_units",
+          "cold_chain_capable",
+          "operating_days_per_week",
+          "is_active"
+        ],
+        "title": "FacilityOut"
+      },
+      "FactItemOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "label",
+          "value"
+        ],
+        "title": "FactItemOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HeatmapCellOut": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "risk_class": {
+            "type": "string",
+            "title": "Risk Class"
+          },
+          "risk_score": {
+            "type": "number",
+            "title": "Risk Score"
+          },
+          "is_overstock": {
+            "type": "boolean",
+            "title": "Is Overstock"
+          },
+          "p50_stockout_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Stockout Days"
+          },
+          "usable_stock": {
+            "type": "integer",
+            "title": "Usable Stock"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "medicine_id",
+          "risk_class",
+          "risk_score",
+          "is_overstock",
+          "usable_stock"
+        ],
+        "title": "HeatmapCellOut"
+      },
+      "HeatmapFacilityOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "tier": {
+            "type": "string",
+            "title": "Tier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "tier"
+        ],
+        "title": "HeatmapFacilityOut"
+      },
+      "HeatmapMedicineOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "ved_class": {
+            "type": "string",
+            "title": "Ved Class"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "ved_class"
+        ],
+        "title": "HeatmapMedicineOut"
+      },
+      "HeatmapResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "facilities": {
+            "items": {
+              "$ref": "#/components/schemas/HeatmapFacilityOut"
+            },
+            "type": "array",
+            "title": "Facilities"
+          },
+          "medicines": {
+            "items": {
+              "$ref": "#/components/schemas/HeatmapMedicineOut"
+            },
+            "type": "array",
+            "title": "Medicines"
+          },
+          "cells": {
+            "items": {
+              "$ref": "#/components/schemas/HeatmapCellOut"
+            },
+            "type": "array",
+            "title": "Cells"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "facilities",
+          "medicines",
+          "cells"
+        ],
+        "title": "HeatmapResponse"
+      },
+      "ImportResultOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "total_rows": {
+            "type": "integer",
+            "title": "Total Rows"
+          },
+          "imported_rows": {
+            "type": "integer",
+            "title": "Imported Rows"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/ImportRowError"
+            },
+            "type": "array",
+            "title": "Errors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "total_rows",
+          "imported_rows",
+          "data_version"
+        ],
+        "title": "ImportResultOut"
+      },
+      "ImportRowError": {
+        "properties": {
+          "row_number": {
+            "type": "integer",
+            "title": "Row Number"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "row_number",
+          "field",
+          "message"
+        ],
+        "title": "ImportRowError"
+      },
+      "InventoryListResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InventorySummaryRow"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "total",
+          "page",
+          "page_size",
+          "items"
+        ],
+        "title": "InventoryListResponse"
+      },
+      "InventorySummaryRow": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "facility_tier": {
+            "type": "string",
+            "title": "Facility Tier"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "ved_class": {
+            "type": "string",
+            "title": "Ved Class"
+          },
+          "cold_chain_required": {
+            "type": "boolean",
+            "title": "Cold Chain Required"
+          },
+          "unit_label": {
+            "type": "string",
+            "title": "Unit Label"
+          },
+          "on_hand_total": {
+            "type": "integer",
+            "title": "On Hand Total"
+          },
+          "usable_stock": {
+            "type": "integer",
+            "title": "Usable Stock"
+          },
+          "expired_quarantine_qty": {
+            "type": "integer",
+            "title": "Expired Quarantine Qty"
+          },
+          "committed_outgoing_qty": {
+            "type": "integer",
+            "title": "Committed Outgoing Qty"
+          },
+          "committed_inbound_qty": {
+            "type": "integer",
+            "title": "Committed Inbound Qty"
+          },
+          "open_po_qty": {
+            "type": "integer",
+            "title": "Open Po Qty"
+          },
+          "nearest_expiry": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nearest Expiry"
+          },
+          "cover_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Days"
+          },
+          "risk_class": {
+            "type": "string",
+            "title": "Risk Class"
+          },
+          "is_overstock": {
+            "type": "boolean",
+            "title": "Is Overstock"
+          },
+          "risk_score": {
+            "type": "number",
+            "title": "Risk Score"
+          },
+          "status_tag": {
+            "type": "string",
+            "title": "Status Tag"
+          },
+          "batch_count": {
+            "type": "integer",
+            "title": "Batch Count"
+          },
+          "batches": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BatchOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "facility_tier",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "ved_class",
+          "cold_chain_required",
+          "unit_label",
+          "on_hand_total",
+          "usable_stock",
+          "expired_quarantine_qty",
+          "committed_outgoing_qty",
+          "committed_inbound_qty",
+          "open_po_qty",
+          "risk_class",
+          "is_overstock",
+          "risk_score",
+          "status_tag",
+          "batch_count"
+        ],
+        "title": "InventorySummaryRow"
+      },
+      "KPIOut": {
+        "properties": {
+          "total_pairs": {
+            "type": "integer",
+            "title": "Total Pairs"
+          },
+          "critical_count": {
+            "type": "integer",
+            "title": "Critical Count"
+          },
+          "high_count": {
+            "type": "integer",
+            "title": "High Count"
+          },
+          "medium_count": {
+            "type": "integer",
+            "title": "Medium Count"
+          },
+          "low_count": {
+            "type": "integer",
+            "title": "Low Count"
+          },
+          "overstock_count": {
+            "type": "integer",
+            "title": "Overstock Count"
+          },
+          "pairs_at_risk": {
+            "type": "integer",
+            "title": "Pairs At Risk"
+          },
+          "wastage_at_risk_units_before": {
+            "type": "number",
+            "title": "Wastage At Risk Units Before"
+          },
+          "wastage_at_risk_value_before": {
+            "type": "number",
+            "title": "Wastage At Risk Value Before"
+          },
+          "wastage_at_risk_units_after": {
+            "type": "number",
+            "title": "Wastage At Risk Units After"
+          },
+          "wastage_at_risk_value_after": {
+            "type": "number",
+            "title": "Wastage At Risk Value After"
+          },
+          "expired_quarantine_units": {
+            "type": "integer",
+            "title": "Expired Quarantine Units"
+          },
+          "expired_quarantine_value": {
+            "type": "number",
+            "title": "Expired Quarantine Value"
+          },
+          "surplus_redistributable_units": {
+            "type": "integer",
+            "title": "Surplus Redistributable Units"
+          },
+          "surplus_redistributable_value": {
+            "type": "number",
+            "title": "Surplus Redistributable Value"
+          },
+          "proposals_count": {
+            "type": "integer",
+            "title": "Proposals Count"
+          },
+          "unmatched_shortages_count": {
+            "type": "integer",
+            "title": "Unmatched Shortages Count"
+          },
+          "shortages_averted_count": {
+            "type": "integer",
+            "title": "Shortages Averted Count"
+          },
+          "service_level_before_pct": {
+            "type": "number",
+            "title": "Service Level Before Pct"
+          },
+          "service_level_after_pct": {
+            "type": "number",
+            "title": "Service Level After Pct"
+          },
+          "procurement_cost_avoided": {
+            "type": "number",
+            "title": "Procurement Cost Avoided"
+          },
+          "aggregate_model_wape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Model Wape"
+          },
+          "aggregate_naive_wape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Naive Wape"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_pairs",
+          "critical_count",
+          "high_count",
+          "medium_count",
+          "low_count",
+          "overstock_count",
+          "pairs_at_risk",
+          "wastage_at_risk_units_before",
+          "wastage_at_risk_value_before",
+          "wastage_at_risk_units_after",
+          "wastage_at_risk_value_after",
+          "expired_quarantine_units",
+          "expired_quarantine_value",
+          "surplus_redistributable_units",
+          "surplus_redistributable_value",
+          "proposals_count",
+          "unmatched_shortages_count",
+          "shortages_averted_count",
+          "service_level_before_pct",
+          "service_level_after_pct",
+          "procurement_cost_avoided"
+        ],
+        "title": "KPIOut"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "LoginResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "user"
+        ],
+        "title": "LoginResponse"
+      },
+      "MedicineOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "strength": {
+            "type": "string",
+            "title": "Strength"
+          },
+          "form": {
+            "type": "string",
+            "title": "Form"
+          },
+          "unit_label": {
+            "type": "string",
+            "title": "Unit Label"
+          },
+          "ved_class": {
+            "type": "string",
+            "title": "Ved Class"
+          },
+          "cold_chain_required": {
+            "type": "boolean",
+            "title": "Cold Chain Required"
+          },
+          "unit_cost": {
+            "type": "number",
+            "title": "Unit Cost"
+          },
+          "weight_per_unit_kg": {
+            "type": "number",
+            "title": "Weight Per Unit Kg"
+          },
+          "transfer_multiple": {
+            "type": "integer",
+            "title": "Transfer Multiple"
+          },
+          "min_remaining_shelf_life_days": {
+            "type": "integer",
+            "title": "Min Remaining Shelf Life Days"
+          },
+          "typical_shelf_life_days": {
+            "type": "integer",
+            "title": "Typical Shelf Life Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "strength",
+          "form",
+          "unit_label",
+          "ved_class",
+          "cold_chain_required",
+          "unit_cost",
+          "weight_per_unit_kg",
+          "transfer_multiple",
+          "min_remaining_shelf_life_days",
+          "typical_shelf_life_days"
+        ],
+        "title": "MedicineOut"
+      },
+      "MetaOut": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "engine_params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Engine Params"
+          },
+          "ai_mode": {
+            "type": "string",
+            "title": "Ai Mode"
+          },
+          "ai_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Model"
+          },
+          "last_recompute_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Recompute At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "engine_params",
+          "ai_mode"
+        ],
+        "title": "MetaOut"
+      },
+      "ModelQualityResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "aggregate_model_wape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Model Wape"
+          },
+          "aggregate_naive_wape": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aggregate Naive Wape"
+          },
+          "eligible_series_count": {
+            "type": "integer",
+            "title": "Eligible Series Count"
+          },
+          "model_wins_count": {
+            "type": "integer",
+            "title": "Model Wins Count"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/BacktestSeriesOut"
+            },
+            "type": "array",
+            "title": "Series"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "eligible_series_count",
+          "model_wins_count",
+          "series"
+        ],
+        "title": "ModelQualityResponse"
+      },
+      "MutationResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "detail": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detail",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "data_version",
+          "message"
+        ],
+        "title": "MutationResponse"
+      },
+      "NetworkEdgeOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "edge_type": {
+            "type": "string",
+            "title": "Edge Type"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "donor_facility_id": {
+            "type": "integer",
+            "title": "Donor Facility Id"
+          },
+          "receiver_facility_id": {
+            "type": "integer",
+            "title": "Receiver Facility Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "eta_days": {
+            "type": "number",
+            "title": "Eta Days"
+          },
+          "cold_chain": {
+            "type": "boolean",
+            "title": "Cold Chain"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "edge_type",
+          "status",
+          "donor_facility_id",
+          "receiver_facility_id",
+          "medicine_id",
+          "medicine_name",
+          "qty",
+          "eta_days",
+          "cold_chain"
+        ],
+        "title": "NetworkEdgeOut"
+      },
+      "NetworkNodeOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "tier": {
+            "type": "string",
+            "title": "Tier"
+          },
+          "latitude": {
+            "type": "number",
+            "title": "Latitude"
+          },
+          "longitude": {
+            "type": "number",
+            "title": "Longitude"
+          },
+          "cold_chain_capable": {
+            "type": "boolean",
+            "title": "Cold Chain Capable"
+          },
+          "worst_risk": {
+            "type": "string",
+            "title": "Worst Risk"
+          },
+          "critical_count": {
+            "type": "integer",
+            "title": "Critical Count"
+          },
+          "high_count": {
+            "type": "integer",
+            "title": "High Count"
+          },
+          "wastage_value": {
+            "type": "number",
+            "title": "Wastage Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "tier",
+          "latitude",
+          "longitude",
+          "cold_chain_capable",
+          "worst_risk",
+          "critical_count",
+          "high_count",
+          "wastage_value"
+        ],
+        "title": "NetworkNodeOut"
+      },
+      "NetworkResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/NetworkNodeOut"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/NetworkEdgeOut"
+            },
+            "type": "array",
+            "title": "Edges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "nodes",
+          "edges"
+        ],
+        "title": "NetworkResponse"
+      },
+      "POActionResponse": {
+        "properties": {
+          "purchase_order": {
+            "$ref": "#/components/schemas/PurchaseOrderOut"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "purchase_order",
+          "data_version"
+        ],
+        "title": "POActionResponse"
+      },
+      "POCreateRequest": {
+        "properties": {
+          "recommendation_key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 6,
+            "title": "Recommendation Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recommendation_key"
+        ],
+        "title": "POCreateRequest"
+      },
+      "PairDetailResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "unit_label": {
+            "type": "string",
+            "title": "Unit Label"
+          },
+          "ved_class": {
+            "type": "string",
+            "title": "Ved Class"
+          },
+          "cold_chain_required": {
+            "type": "boolean",
+            "title": "Cold Chain Required"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/RiskRowOut"
+          },
+          "after_risk_class": {
+            "type": "string",
+            "title": "After Risk Class"
+          },
+          "after_p50_stockout_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After P50 Stockout Days"
+          },
+          "batches": {
+            "items": {
+              "$ref": "#/components/schemas/ExpiryBatchRowOut"
+            },
+            "type": "array",
+            "title": "Batches"
+          },
+          "history_series": {
+            "items": {
+              "$ref": "#/components/schemas/DailySeriesPointOut"
+            },
+            "type": "array",
+            "title": "History Series"
+          },
+          "forecast_series": {
+            "items": {
+              "$ref": "#/components/schemas/DailySeriesPointOut"
+            },
+            "type": "array",
+            "title": "Forecast Series"
+          },
+          "projection_baseline": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectionPointOut"
+            },
+            "type": "array",
+            "title": "Projection Baseline"
+          },
+          "projection_after": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectionPointOut"
+            },
+            "type": "array",
+            "title": "Projection After"
+          },
+          "proposals_inbound": {
+            "items": {
+              "$ref": "#/components/schemas/RedistributionProposalOut"
+            },
+            "type": "array",
+            "title": "Proposals Inbound"
+          },
+          "proposals_outbound": {
+            "items": {
+              "$ref": "#/components/schemas/RedistributionProposalOut"
+            },
+            "type": "array",
+            "title": "Proposals Outbound"
+          },
+          "unmatched": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UnmatchedShortageOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "procurement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProcurementRecOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "surplus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SurplusRowOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "unit_label",
+          "ved_class",
+          "cold_chain_required",
+          "risk",
+          "after_risk_class",
+          "batches",
+          "history_series",
+          "forecast_series",
+          "projection_baseline",
+          "projection_after",
+          "proposals_inbound",
+          "proposals_outbound"
+        ],
+        "title": "PairDetailResponse"
+      },
+      "ProcurementRecOut": {
+        "properties": {
+          "recommendation_key": {
+            "type": "string",
+            "title": "Recommendation Key"
+          },
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "unit_label": {
+            "type": "string",
+            "title": "Unit Label"
+          },
+          "supplier_id": {
+            "type": "integer",
+            "title": "Supplier Id"
+          },
+          "supplier_name": {
+            "type": "string",
+            "title": "Supplier Name"
+          },
+          "recommended_qty": {
+            "type": "integer",
+            "title": "Recommended Qty"
+          },
+          "unit_price": {
+            "type": "number",
+            "title": "Unit Price"
+          },
+          "total_cost": {
+            "type": "number",
+            "title": "Total Cost"
+          },
+          "is_emergency": {
+            "type": "boolean",
+            "title": "Is Emergency"
+          },
+          "effective_lead_days": {
+            "type": "number",
+            "title": "Effective Lead Days"
+          },
+          "order_by_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Order By Date"
+          },
+          "urgency": {
+            "type": "string",
+            "title": "Urgency"
+          },
+          "gap_days": {
+            "type": "number",
+            "title": "Gap Days"
+          },
+          "rop": {
+            "type": "number",
+            "title": "Rop"
+          },
+          "order_up_to": {
+            "type": "number",
+            "title": "Order Up To"
+          },
+          "inventory_position": {
+            "type": "number",
+            "title": "Inventory Position"
+          },
+          "baseline_qty": {
+            "type": "integer",
+            "title": "Baseline Qty"
+          },
+          "baseline_cost": {
+            "type": "number",
+            "title": "Baseline Cost"
+          },
+          "baseline_urgency": {
+            "type": "string",
+            "title": "Baseline Urgency"
+          },
+          "baseline_gap_days": {
+            "type": "number",
+            "title": "Baseline Gap Days"
+          },
+          "qty_avoided_by_redistribution": {
+            "type": "integer",
+            "title": "Qty Avoided By Redistribution"
+          },
+          "cost_avoided_by_redistribution": {
+            "type": "number",
+            "title": "Cost Avoided By Redistribution"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reason Codes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recommendation_key",
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "unit_label",
+          "supplier_id",
+          "supplier_name",
+          "recommended_qty",
+          "unit_price",
+          "total_cost",
+          "is_emergency",
+          "effective_lead_days",
+          "order_by_date",
+          "urgency",
+          "gap_days",
+          "rop",
+          "order_up_to",
+          "inventory_position",
+          "baseline_qty",
+          "baseline_cost",
+          "baseline_urgency",
+          "baseline_gap_days",
+          "qty_avoided_by_redistribution",
+          "cost_avoided_by_redistribution",
+          "reason_codes"
+        ],
+        "title": "ProcurementRecOut"
+      },
+      "ProcurementResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "total_cost_avoided": {
+            "type": "number",
+            "title": "Total Cost Avoided"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/ProcurementRecOut"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "by_supplier": {
+            "items": {
+              "$ref": "#/components/schemas/ConsolidatedSupplierOut"
+            },
+            "type": "array",
+            "title": "By Supplier"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "total_cost_avoided",
+          "recommendations",
+          "by_supplier"
+        ],
+        "title": "ProcurementResponse"
+      },
+      "ProjectionPointOut": {
+        "properties": {
+          "day": {
+            "type": "integer",
+            "title": "Day"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "p10_stock": {
+            "type": "number",
+            "title": "P10 Stock"
+          },
+          "p50_stock": {
+            "type": "number",
+            "title": "P50 Stock"
+          },
+          "p90_stock": {
+            "type": "number",
+            "title": "P90 Stock"
+          },
+          "arrivals_qty": {
+            "type": "number",
+            "title": "Arrivals Qty"
+          },
+          "expired_qty": {
+            "type": "number",
+            "title": "Expired Qty"
+          },
+          "demand_p50": {
+            "type": "number",
+            "title": "Demand P50"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "date",
+          "p10_stock",
+          "p50_stock",
+          "p90_stock",
+          "arrivals_qty",
+          "expired_qty",
+          "demand_p50"
+        ],
+        "title": "ProjectionPointOut"
+      },
+      "ProposalBatchOut": {
+        "properties": {
+          "batch_id": {
+            "type": "integer",
+            "title": "Batch Id"
+          },
+          "batch_no": {
+            "type": "string",
+            "title": "Batch No"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          },
+          "wastage_avoided_qty": {
+            "type": "number",
+            "title": "Wastage Avoided Qty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "batch_id",
+          "batch_no",
+          "qty",
+          "expiry_date",
+          "wastage_avoided_qty"
+        ],
+        "title": "ProposalBatchOut"
+      },
+      "PurchaseOrderLineOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "unit_price": {
+            "type": "number",
+            "title": "Unit Price"
+          },
+          "expected_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expected Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "qty",
+          "unit_price",
+          "expected_date"
+        ],
+        "title": "PurchaseOrderLineOut"
+      },
+      "PurchaseOrderOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "supplier_id": {
+            "type": "integer",
+            "title": "Supplier Id"
+          },
+          "supplier_name": {
+            "type": "string",
+            "title": "Supplier Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_by": {
+            "type": "integer",
+            "title": "Created By"
+          },
+          "approved_by": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expected_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expected Date"
+          },
+          "is_emergency": {
+            "type": "boolean",
+            "title": "Is Emergency"
+          },
+          "recommendation_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommendation Key"
+          },
+          "total_cost": {
+            "type": "number",
+            "title": "Total Cost"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/PurchaseOrderLineOut"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "supplier_id",
+          "supplier_name",
+          "status",
+          "created_by",
+          "created_at",
+          "expected_date",
+          "is_emergency",
+          "total_cost",
+          "lines"
+        ],
+        "title": "PurchaseOrderOut"
+      },
+      "RedistributionProposalOut": {
+        "properties": {
+          "proposal_key": {
+            "type": "string",
+            "title": "Proposal Key"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "unit_label": {
+            "type": "string",
+            "title": "Unit Label"
+          },
+          "cold_chain_required": {
+            "type": "boolean",
+            "title": "Cold Chain Required"
+          },
+          "donor_facility_id": {
+            "type": "integer",
+            "title": "Donor Facility Id"
+          },
+          "donor_code": {
+            "type": "string",
+            "title": "Donor Code"
+          },
+          "donor_name": {
+            "type": "string",
+            "title": "Donor Name"
+          },
+          "receiver_facility_id": {
+            "type": "integer",
+            "title": "Receiver Facility Id"
+          },
+          "receiver_code": {
+            "type": "string",
+            "title": "Receiver Code"
+          },
+          "receiver_name": {
+            "type": "string",
+            "title": "Receiver Name"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "batches": {
+            "items": {
+              "$ref": "#/components/schemas/ProposalBatchOut"
+            },
+            "type": "array",
+            "title": "Batches"
+          },
+          "vehicle_id": {
+            "type": "integer",
+            "title": "Vehicle Id"
+          },
+          "vehicle_name": {
+            "type": "string",
+            "title": "Vehicle Name"
+          },
+          "distance_km": {
+            "type": "number",
+            "title": "Distance Km"
+          },
+          "transit_hours": {
+            "type": "number",
+            "title": "Transit Hours"
+          },
+          "eta_days": {
+            "type": "number",
+            "title": "Eta Days"
+          },
+          "trips": {
+            "type": "integer",
+            "title": "Trips"
+          },
+          "transport_cost": {
+            "type": "number",
+            "title": "Transport Cost"
+          },
+          "edge_score": {
+            "type": "number",
+            "title": "Edge Score"
+          },
+          "constraints": {
+            "items": {
+              "$ref": "#/components/schemas/ConstraintCheckOut"
+            },
+            "type": "array",
+            "title": "Constraints"
+          },
+          "receiver_before_p50": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receiver Before P50"
+          },
+          "receiver_after_p50": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receiver After P50"
+          },
+          "receiver_before_prob": {
+            "type": "number",
+            "title": "Receiver Before Prob"
+          },
+          "receiver_after_prob": {
+            "type": "number",
+            "title": "Receiver After Prob"
+          },
+          "receiver_before_risk": {
+            "type": "string",
+            "title": "Receiver Before Risk"
+          },
+          "receiver_after_risk": {
+            "type": "string",
+            "title": "Receiver After Risk"
+          },
+          "donor_before_risk": {
+            "type": "string",
+            "title": "Donor Before Risk"
+          },
+          "donor_after_risk": {
+            "type": "string",
+            "title": "Donor After Risk"
+          },
+          "donor_after_prob": {
+            "type": "number",
+            "title": "Donor After Prob"
+          },
+          "wastage_avoided_units": {
+            "type": "number",
+            "title": "Wastage Avoided Units"
+          },
+          "wastage_avoided_value": {
+            "type": "number",
+            "title": "Wastage Avoided Value"
+          },
+          "is_expiry_driven": {
+            "type": "boolean",
+            "title": "Is Expiry Driven"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_key",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "unit_label",
+          "cold_chain_required",
+          "donor_facility_id",
+          "donor_code",
+          "donor_name",
+          "receiver_facility_id",
+          "receiver_code",
+          "receiver_name",
+          "qty",
+          "batches",
+          "vehicle_id",
+          "vehicle_name",
+          "distance_km",
+          "transit_hours",
+          "eta_days",
+          "trips",
+          "transport_cost",
+          "edge_score",
+          "constraints",
+          "receiver_before_prob",
+          "receiver_after_prob",
+          "receiver_before_risk",
+          "receiver_after_risk",
+          "donor_before_risk",
+          "donor_after_risk",
+          "donor_after_prob",
+          "wastage_avoided_units",
+          "wastage_avoided_value",
+          "is_expiry_driven"
+        ],
+        "title": "RedistributionProposalOut"
+      },
+      "RedistributionResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "proposals": {
+            "items": {
+              "$ref": "#/components/schemas/RedistributionProposalOut"
+            },
+            "type": "array",
+            "title": "Proposals"
+          },
+          "unmatched_shortages": {
+            "items": {
+              "$ref": "#/components/schemas/UnmatchedShortageOut"
+            },
+            "type": "array",
+            "title": "Unmatched Shortages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "proposals",
+          "unmatched_shortages"
+        ],
+        "title": "RedistributionResponse"
+      },
+      "RiskDriverOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "measured_value": {
+            "type": "string",
+            "title": "Measured Value"
+          },
+          "threshold": {
+            "type": "string",
+            "title": "Threshold"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "label",
+          "measured_value",
+          "threshold",
+          "severity"
+        ],
+        "title": "RiskDriverOut"
+      },
+      "RiskRowOut": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "facility_tier": {
+            "type": "string",
+            "title": "Facility Tier"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "ved_class": {
+            "type": "string",
+            "title": "Ved Class"
+          },
+          "cold_chain_required": {
+            "type": "boolean",
+            "title": "Cold Chain Required"
+          },
+          "unit_label": {
+            "type": "string",
+            "title": "Unit Label"
+          },
+          "usable_stock": {
+            "type": "integer",
+            "title": "Usable Stock"
+          },
+          "mean_daily_demand": {
+            "type": "number",
+            "title": "Mean Daily Demand"
+          },
+          "trend_pct": {
+            "type": "number",
+            "title": "Trend Pct"
+          },
+          "confidence": {
+            "type": "string",
+            "title": "Confidence"
+          },
+          "risk_class": {
+            "type": "string",
+            "title": "Risk Class"
+          },
+          "is_overstock": {
+            "type": "boolean",
+            "title": "Is Overstock"
+          },
+          "risk_score": {
+            "type": "number",
+            "title": "Risk Score"
+          },
+          "p50_stockout_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Stockout Days"
+          },
+          "p90_stockout_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 Stockout Days"
+          },
+          "p10_stockout_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P10 Stockout Days"
+          },
+          "lead_time_eff_days": {
+            "type": "number",
+            "title": "Lead Time Eff Days"
+          },
+          "stockout_prob_in_lead": {
+            "type": "number",
+            "title": "Stockout Prob In Lead"
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/RiskDriverOut"
+            },
+            "type": "array",
+            "title": "Drivers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "facility_tier",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "ved_class",
+          "cold_chain_required",
+          "unit_label",
+          "usable_stock",
+          "mean_daily_demand",
+          "trend_pct",
+          "confidence",
+          "risk_class",
+          "is_overstock",
+          "risk_score",
+          "lead_time_eff_days",
+          "stockout_prob_in_lead",
+          "drivers"
+        ],
+        "title": "RiskRowOut"
+      },
+      "RisksResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RiskRowOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "items"
+        ],
+        "title": "RisksResponse"
+      },
+      "ScenarioRequest": {
+        "properties": {
+          "stock_adjustments": {
+            "items": {
+              "$ref": "#/components/schemas/StockAdjustmentIn"
+            },
+            "type": "array",
+            "title": "Stock Adjustments",
+            "default": []
+          },
+          "consumption_multipliers": {
+            "items": {
+              "$ref": "#/components/schemas/ConsumptionMultiplierIn"
+            },
+            "type": "array",
+            "title": "Consumption Multipliers",
+            "default": []
+          },
+          "supplier_delays": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierDelayIn"
+            },
+            "type": "array",
+            "title": "Supplier Delays",
+            "default": []
+          },
+          "transfer_overrides": {
+            "items": {
+              "$ref": "#/components/schemas/TransferOverrideIn"
+            },
+            "type": "array",
+            "title": "Transfer Overrides",
+            "default": []
+          },
+          "vehicle_unavailable": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Vehicle Unavailable",
+            "default": []
+          },
+          "disable_auto_redistribution": {
+            "type": "boolean",
+            "title": "Disable Auto Redistribution",
+            "default": false
+          },
+          "focus_facility_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Focus Facility Id"
+          },
+          "focus_medicine_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Focus Medicine Id"
+          }
+        },
+        "type": "object",
+        "title": "ScenarioRequest"
+      },
+      "SimulationResponse": {
+        "properties": {
+          "simulation_only": {
+            "type": "boolean",
+            "title": "Simulation Only",
+            "default": true
+          },
+          "baseline_kpis": {
+            "$ref": "#/components/schemas/KPIOut"
+          },
+          "scenario_kpis": {
+            "$ref": "#/components/schemas/KPIOut"
+          },
+          "changed_items": {
+            "items": {
+              "$ref": "#/components/schemas/ChangedItemOut"
+            },
+            "type": "array",
+            "title": "Changed Items"
+          },
+          "scenario_proposals": {
+            "items": {
+              "$ref": "#/components/schemas/RedistributionProposalOut"
+            },
+            "type": "array",
+            "title": "Scenario Proposals"
+          },
+          "scenario_unmatched": {
+            "items": {
+              "$ref": "#/components/schemas/UnmatchedShortageOut"
+            },
+            "type": "array",
+            "title": "Scenario Unmatched"
+          },
+          "override_violations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Override Violations",
+            "default": []
+          },
+          "focus_baseline_projection": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectionPointOut"
+            },
+            "type": "array",
+            "title": "Focus Baseline Projection",
+            "default": []
+          },
+          "focus_scenario_projection": {
+            "items": {
+              "$ref": "#/components/schemas/ProjectionPointOut"
+            },
+            "type": "array",
+            "title": "Focus Scenario Projection",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "baseline_kpis",
+          "scenario_kpis",
+          "changed_items",
+          "scenario_proposals",
+          "scenario_unmatched"
+        ],
+        "title": "SimulationResponse"
+      },
+      "StockAdjustmentIn": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Facility Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Medicine Id"
+          },
+          "batch_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Id"
+          },
+          "delta_qty": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Qty"
+          },
+          "set_qty": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Qty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "medicine_id"
+        ],
+        "title": "StockAdjustmentIn"
+      },
+      "SummaryResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "kpis": {
+            "$ref": "#/components/schemas/KPIOut"
+          },
+          "top_risks": {
+            "items": {
+              "$ref": "#/components/schemas/RiskRowOut"
+            },
+            "type": "array",
+            "title": "Top Risks"
+          },
+          "actions_today": {
+            "items": {
+              "$ref": "#/components/schemas/ActionFeedItem"
+            },
+            "type": "array",
+            "title": "Actions Today"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "kpis",
+          "top_risks",
+          "actions_today"
+        ],
+        "title": "SummaryResponse"
+      },
+      "SupplierDelayIn": {
+        "properties": {
+          "supplier_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Supplier Id"
+          },
+          "medicine_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medicine Id"
+          },
+          "extra_days": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Extra Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "extra_days"
+        ],
+        "title": "SupplierDelayIn"
+      },
+      "SupplierMedicineOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "supplier_id": {
+            "type": "integer",
+            "title": "Supplier Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "unit_price": {
+            "type": "number",
+            "title": "Unit Price"
+          },
+          "lead_time_days": {
+            "type": "integer",
+            "title": "Lead Time Days"
+          },
+          "moq_units": {
+            "type": "integer",
+            "title": "Moq Units"
+          },
+          "pack_multiple": {
+            "type": "integer",
+            "title": "Pack Multiple"
+          },
+          "reliability": {
+            "type": "number",
+            "title": "Reliability"
+          },
+          "accepts_returns": {
+            "type": "boolean",
+            "title": "Accepts Returns"
+          },
+          "return_min_days_before_expiry": {
+            "type": "integer",
+            "title": "Return Min Days Before Expiry"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "supplier_id",
+          "medicine_id",
+          "unit_price",
+          "lead_time_days",
+          "moq_units",
+          "pack_multiple",
+          "reliability",
+          "accepts_returns",
+          "return_min_days_before_expiry"
+        ],
+        "title": "SupplierMedicineOut"
+      },
+      "SupplierOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_emergency_capable": {
+            "type": "boolean",
+            "title": "Is Emergency Capable"
+          },
+          "emergency_lead_days": {
+            "type": "integer",
+            "title": "Emergency Lead Days"
+          },
+          "emergency_price_premium_pct": {
+            "type": "number",
+            "title": "Emergency Price Premium Pct"
+          },
+          "medicines": {
+            "items": {
+              "$ref": "#/components/schemas/SupplierMedicineOut"
+            },
+            "type": "array",
+            "title": "Medicines",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_emergency_capable",
+          "emergency_lead_days",
+          "emergency_price_premium_pct"
+        ],
+        "title": "SupplierOut"
+      },
+      "SurplusResponse": {
+        "properties": {
+          "as_of_date": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of Date"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SurplusRowOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of_date",
+          "data_version",
+          "items"
+        ],
+        "title": "SurplusResponse"
+      },
+      "SurplusRowOut": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "usable_stock_now": {
+            "type": "integer",
+            "title": "Usable Stock Now"
+          },
+          "retention_target": {
+            "type": "number",
+            "title": "Retention Target"
+          },
+          "safety_stock": {
+            "type": "number",
+            "title": "Safety Stock"
+          },
+          "transferable_surplus_qty": {
+            "type": "integer",
+            "title": "Transferable Surplus Qty"
+          },
+          "transferable_value": {
+            "type": "number",
+            "title": "Transferable Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "usable_stock_now",
+          "retention_target",
+          "safety_stock",
+          "transferable_surplus_qty",
+          "transferable_value"
+        ],
+        "title": "SurplusRowOut"
+      },
+      "TransferActionResponse": {
+        "properties": {
+          "transfer": {
+            "$ref": "#/components/schemas/TransferOrderOut"
+          },
+          "data_version": {
+            "type": "integer",
+            "title": "Data Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "transfer",
+          "data_version"
+        ],
+        "title": "TransferActionResponse"
+      },
+      "TransferCreateRequest": {
+        "properties": {
+          "proposal_key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 6,
+            "title": "Proposal Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_key"
+        ],
+        "title": "TransferCreateRequest"
+      },
+      "TransferLineOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "batch_id": {
+            "type": "integer",
+            "title": "Batch Id"
+          },
+          "batch_no": {
+            "type": "string",
+            "title": "Batch No"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "expiry_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Expiry Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "batch_id",
+          "batch_no",
+          "qty",
+          "expiry_date"
+        ],
+        "title": "TransferLineOut"
+      },
+      "TransferOrderOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "donor_facility_id": {
+            "type": "integer",
+            "title": "Donor Facility Id"
+          },
+          "donor_code": {
+            "type": "string",
+            "title": "Donor Code"
+          },
+          "donor_name": {
+            "type": "string",
+            "title": "Donor Name"
+          },
+          "receiver_facility_id": {
+            "type": "integer",
+            "title": "Receiver Facility Id"
+          },
+          "receiver_code": {
+            "type": "string",
+            "title": "Receiver Code"
+          },
+          "receiver_name": {
+            "type": "string",
+            "title": "Receiver Name"
+          },
+          "vehicle_id": {
+            "type": "integer",
+            "title": "Vehicle Id"
+          },
+          "vehicle_name": {
+            "type": "string",
+            "title": "Vehicle Name"
+          },
+          "distance_km": {
+            "type": "number",
+            "title": "Distance Km"
+          },
+          "transit_hours": {
+            "type": "number",
+            "title": "Transit Hours"
+          },
+          "eta_days": {
+            "type": "number",
+            "title": "Eta Days"
+          },
+          "transport_cost": {
+            "type": "number",
+            "title": "Transport Cost"
+          },
+          "proposal_key": {
+            "type": "string",
+            "title": "Proposal Key"
+          },
+          "rationale": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Rationale"
+          },
+          "created_by": {
+            "type": "integer",
+            "title": "Created By"
+          },
+          "approved_by": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "dispatched_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dispatched At"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/TransferLineOut"
+            },
+            "type": "array",
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "donor_facility_id",
+          "donor_code",
+          "donor_name",
+          "receiver_facility_id",
+          "receiver_code",
+          "receiver_name",
+          "vehicle_id",
+          "vehicle_name",
+          "distance_km",
+          "transit_hours",
+          "eta_days",
+          "transport_cost",
+          "proposal_key",
+          "rationale",
+          "created_by",
+          "created_at",
+          "lines"
+        ],
+        "title": "TransferOrderOut"
+      },
+      "TransferOverrideIn": {
+        "properties": {
+          "proposal_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Key"
+          },
+          "donor_facility_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Donor Facility Id"
+          },
+          "receiver_facility_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Receiver Facility Id"
+          },
+          "medicine_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medicine Id"
+          },
+          "qty": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 1.0,
+            "title": "Qty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "qty"
+        ],
+        "title": "TransferOverrideIn"
+      },
+      "UnmatchedShortageOut": {
+        "properties": {
+          "facility_id": {
+            "type": "integer",
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "type": "string",
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "type": "string",
+            "title": "Facility Name"
+          },
+          "medicine_id": {
+            "type": "integer",
+            "title": "Medicine Id"
+          },
+          "medicine_code": {
+            "type": "string",
+            "title": "Medicine Code"
+          },
+          "medicine_name": {
+            "type": "string",
+            "title": "Medicine Name"
+          },
+          "remaining_need_qty": {
+            "type": "integer",
+            "title": "Remaining Need Qty"
+          },
+          "p50_stockout_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P50 Stockout Days"
+          },
+          "lead_time_eff_days": {
+            "type": "number",
+            "title": "Lead Time Eff Days"
+          },
+          "risk_class": {
+            "type": "string",
+            "title": "Risk Class"
+          },
+          "candidate_rejections": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateRejectionOut"
+            },
+            "type": "array",
+            "title": "Candidate Rejections"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "facility_code",
+          "facility_name",
+          "medicine_id",
+          "medicine_code",
+          "medicine_name",
+          "remaining_need_qty",
+          "lead_time_eff_days",
+          "risk_class",
+          "candidate_rejections"
+        ],
+        "title": "UnmatchedShortageOut"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "facility_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facility Id"
+          },
+          "facility_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facility Code"
+          },
+          "facility_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facility Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "full_name",
+          "role"
+        ],
+        "title": "UserOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VehicleOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "capacity_kg": {
+            "type": "number",
+            "title": "Capacity Kg"
+          },
+          "cold_chain": {
+            "type": "boolean",
+            "title": "Cold Chain"
+          },
+          "cost_per_km": {
+            "type": "number",
+            "title": "Cost Per Km"
+          },
+          "is_available": {
+            "type": "boolean",
+            "title": "Is Available"
+          },
+          "max_range_km": {
+            "type": "number",
+            "title": "Max Range Km"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "capacity_kg",
+          "cold_chain",
+          "cost_per_km",
+          "is_available",
+          "max_range_km"
+        ],
+        "title": "VehicleOut"
+      },
+      "WriteOffExpiredRequest": {
+        "properties": {
+          "batch_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Batch Ids"
+          },
+          "facility_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Facility Id"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 240,
+            "title": "Note",
+            "default": "Quarantine write-off of expired batch"
+          }
+        },
+        "type": "object",
+        "title": "WriteOffExpiredRequest"
+      }
+    }
+  }
+}

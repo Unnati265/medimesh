@@ -1,0 +1,17 @@
+:root {
+  --bg-ink: #0b1220;
+  --bg-surface: #111a2e;
+  --bg-raised: #18233b;
+  --border-hairline: #26334f;
+  --text-primary: #e6ecf8;
+  --text-muted: #8da0c3;
+}
+
+html.light {
+  --bg-ink: #f3f6fb;
+  --bg-surface: #ffffff;
+  --bg-raised: #eef2f9;
+  --border-hairline: #d4deef;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+}

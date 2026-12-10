@@ -1,0 +1,51 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-ink);
+    color: var(--text-primary);
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(124, 155, 255, 0.08), transparent 38%),
+      radial-gradient(circle at 88% 82%, rgba(45, 212, 191, 0.06), transparent 42%),
+      linear-gradient(rgba(38, 51, 79, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 51, 79, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  }
+
+  .tabular-nums {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 4px;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+.critical-glow {
+  box-shadow: 0 0 0 1px rgba(255, 93, 115, 0.35), 0 0 24px -6px rgba(255, 93, 115, 0.25);
+}
